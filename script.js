@@ -321,7 +321,6 @@
     }
 
     zoomButton.addEventListener("click", toggleZoom);
-    viewerImage.addEventListener("click", toggleZoom);
     viewer.addEventListener("click", function (event) {
       if (event.target === viewer) closeViewer();
     });

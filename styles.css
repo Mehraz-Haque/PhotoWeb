@@ -552,7 +552,7 @@
       max-height: 100%;
       object-fit: contain;
       touch-action: pan-y;
-      cursor: zoom-in;
+      cursor: default;
     }
 
     .viewer-image.is-zoomed {
