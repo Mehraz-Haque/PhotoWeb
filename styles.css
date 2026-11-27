@@ -536,19 +536,31 @@
       height: 100%;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .viewer-image-wrap.is-zoomed {
+      display: block;
     }
 
     .viewer-image {
+      display: block;
+      width: auto;
+      height: auto;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       touch-action: pan-y;
-      transition: transform .3s ease;
       cursor: zoom-in;
     }
 
-    .viewer-image.is-zoomed { transform: scale(1.6); cursor: zoom-out; }
+    .viewer-image.is-zoomed {
+      max-width: none;
+      max-height: none;
+      touch-action: auto;
+      cursor: zoom-out;
+    }
 
     .viewer-close, .viewer-arrow, .zoom-button {
       position: absolute;

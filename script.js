@@ -238,6 +238,7 @@
 
     const viewer = document.getElementById("viewer");
     const viewerImage = document.getElementById("viewer-image");
+    const viewerImageWrap = document.querySelector(".viewer-image-wrap");
     const viewerTitle = document.getElementById("viewer-title");
     const viewerCategory = document.getElementById("viewer-category");
     const viewerDescription = document.getElementById("viewer-description");
@@ -258,6 +259,9 @@
       viewerTechnique.textContent = photo.technique;
       viewerIndex.textContent = String(activePhoto + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
       viewerImage.classList.remove("is-zoomed");
+      viewerImage.style.width = "";
+      viewerImage.style.height = "";
+      viewerImageWrap.classList.remove("is-zoomed");
       zoomButton.textContent = "+";
       zoomButton.setAttribute("aria-label", "Zoom in");
     }
@@ -293,9 +297,27 @@
     });
 
     function toggleZoom() {
-      const zoomed = viewerImage.classList.toggle("is-zoomed");
-      zoomButton.textContent = zoomed ? "−" : "+";
-      zoomButton.setAttribute("aria-label", zoomed ? "Zoom out" : "Zoom in");
+      const zoomed = viewerImage.classList.contains("is-zoomed");
+      if (zoomed) {
+        viewerImage.classList.remove("is-zoomed");
+        viewerImageWrap.classList.remove("is-zoomed");
+        viewerImage.style.width = "";
+        viewerImage.style.height = "";
+        viewerImageWrap.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+      } else {
+        const fitWidth = viewerImage.getBoundingClientRect().width;
+        const fitHeight = viewerImage.getBoundingClientRect().height;
+        viewerImage.style.width = (fitWidth * 1.6) + "px";
+        viewerImage.style.height = (fitHeight * 1.6) + "px";
+        viewerImage.classList.add("is-zoomed");
+        viewerImageWrap.classList.add("is-zoomed");
+        viewerImageWrap.scrollLeft = (viewerImageWrap.scrollWidth - viewerImageWrap.clientWidth) / 2;
+        viewerImageWrap.scrollTop = (viewerImageWrap.scrollHeight - viewerImageWrap.clientHeight) / 2;
+      }
+
+      const isZoomed = !zoomed;
+      zoomButton.textContent = isZoomed ? "−" : "+";
+      zoomButton.setAttribute("aria-label", isZoomed ? "Zoom out" : "Zoom in");
     }
 
     zoomButton.addEventListener("click", toggleZoom);
@@ -322,6 +344,7 @@
 
     viewer.addEventListener("touchend", function (event) {
       if (!event.changedTouches.length) return;
+      if (viewerImage.classList.contains("is-zoomed")) return;
       const deltaX = event.changedTouches[0].clientX - touchStartX;
       const deltaY = event.changedTouches[0].clientY - touchStartY;
       if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
