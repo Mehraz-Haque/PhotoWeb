@@ -1,12 +1,5 @@
 // Replace these example contact details with your own before sharing the site.
     const CONTACT_EMAIL = "hello@example.com";
-    const SOCIAL_LINKS = {
-      github: "https://github.com/your-username",
-      facebook: "https://facebook.com/your-profile",
-      instagram: "https://instagram.com/your-username",
-      twitter: "https://twitter.com/your-username"
-    };
-
     const themeToggle = document.getElementById("theme-toggle");
     const themeColor = document.querySelector('meta[name="theme-color"]');
     const savedTheme = localStorage.getItem("still-here-theme");
@@ -358,11 +351,6 @@
       const subject = "Photography booking enquiry from " + formData.get("name");
       const body = "Name: " + formData.get("name") + "\nEmail: " + formData.get("email") + "\n\n" + formData.get("message");
       window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
-
-    document.querySelectorAll("[data-social]").forEach(function (link) {
-      const platform = link.dataset.social;
-      if (SOCIAL_LINKS[platform]) link.href = SOCIAL_LINKS[platform];
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
