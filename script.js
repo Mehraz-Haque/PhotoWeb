@@ -219,9 +219,10 @@
       card.setAttribute("aria-label", "View " + photo.title);
 
       const image = document.createElement("img");
-      image.src = photo.src;
       image.alt = photo.title;
       image.loading = "lazy";
+      image.decoding = "async";
+      image.src = "thumbnails/" + photo.src;
 
       const label = document.createElement("span");
       label.className = "card-label";

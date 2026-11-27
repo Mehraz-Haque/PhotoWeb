@@ -243,6 +243,7 @@
       grid-template-columns: 1.04fr .96fr 1fr;
       grid-auto-rows: 240px;
       gap: 14px;
+      contain: layout;
     }
 
     .photo-card {
@@ -651,6 +652,10 @@
         padding: 0 10px 0 13px;
         margin-right: 0;
         margin-left: 0;
+        background: var(--paper);
+        box-shadow: var(--topbar-shadow);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
       }
       .wordmark { gap: 8px; font-size: 11px; }
       .wordmark-mark { width: 34px; height: 34px; }
@@ -662,7 +667,7 @@
       h1 { font-size: clamp(42px, 14.5vw, 68px); line-height: .92; }
       .eyebrow { margin-bottom: 14px; }
       .hero-note { font-size: 15px; }
-      .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; gap: 8px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 32vw, 170px); gap: 8px; }
       .photo-card:nth-child(1), .photo-card:nth-child(2),
       .photo-card:nth-child(3), .photo-card:nth-child(4),
       .photo-card:nth-child(5), .photo-card:nth-child(6) { grid-row: span 2; }
@@ -705,8 +710,7 @@
       .wordmark > span:last-child { max-width: 88px; line-height: 1.05; }
       .nav-links a:first-child { display: none; }
       .hero { padding-top: 42px; }
-      .gallery { grid-template-columns: 1fr; grid-auto-rows: min(72vw, 390px); gap: 10px; }
-      .photo-card { grid-row: auto !important; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(92px, 28vw, 120px); gap: 8px; }
       .card-label { padding: 10px 12px; }
       .card-title { font-size: 15px; }
       .gallery-heading { margin-bottom: 14px; }
